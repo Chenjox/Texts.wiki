@@ -1,0 +1,105 @@
+== Package Table
+
+The Table package contains classes and Interfaces specifying how a table should be built.
+
+In order to talk more thoroughly about the tables, we will be using the following terms.
+
+Creation Time:: The creation time is the time instancing the table via a builder object.
+Running Time:: The time in which the built table is used.
+
+=== Interfaces
+
+These Interfaces specify the outer layer of tables.
+
+==== Interface `Table<T>`
+
+This interface is implemented by any class representing any kind of table.
+It specifies the unique actions any table can do.
+It is the most abstract description of a table in this package.
+
+An excerpt from link:https://github.com/Chenjox/Texts/blob/main/src/main/java/Texts/Table/Table.java[`Table.java`] can give us more insight.
+[source,java]
+----
+public interface Table<T>{
+  void setCell(int Column, int Row, T content);
+  T getCell(int Column, int Row);
+  //...
+  void addRow(List<T> Row);
+  void addRow(int index, List<T> Row);
+}
+----
+
+As we can see you can modify cells, rows and columns.
+
+Adding *rows* is specified, while adding *columns* isn't.
+
+As a consequence, most, if not all, tables in this package must have a fixed number of columns at *Creation Time*.
+
+==== Interface `ComputableTable<T>`
+
+This interface allows using `BinaryOperator<T>` on the table.
+These lambdas can do simple things, up to doing very sophisticated ones.
+This allows for a more _spreadsheet_ way of doing actions on the table.
+
+An excerpt from link:https://github.com/Chenjox/Texts/blob/main/src/main/java/Texts/Table/ComputableTable.java[`ComputableTable.java`] can give us more insight.
+[source,java]
+----
+public interface ComputableTable<T> extends Table<T>{
+  T computeOnColumn(BinaryOperator<T> operator, int index, int startRow, int endRow);
+  List<T> computeOnColumns(BinaryOperator<T> operator, int startRow, int endRow);
+  List<T> computeOnColumns(List<BinaryOperator<T>> operator, int startRow, int endRow);
+  T computeOnRow(BinaryOperator<T> operator, int index, int startColumn, int endColumn);
+  List<T> computeOnRows(BinaryOperator<T> operator, int startColumn, int endColumn);
+  List<T> computeOnRows(List<BinaryOperator<T>> operator, int startColumn, int endColumn);
+}
+----
+
+As we can see, these methods allows us to do computations on any data type, as long as its matches with the cell type.
+This is particularly useful in situations where you need to add up values stored inside the table.
+
+Upon inspection there are many default implementations inside the interface, which are for convenience.
+The specified methods are the ones that have to be implemented.
+
+==== Interface `FunctionalTable<T>`
+
+This interface specifies the usage of so called _functional rows_ and _functional columns_.
+These special elements allow defining an computation that is done on demand.
+
+An excerpt from link:https://github.com/Chenjox/Texts/blob/main/src/main/java/Texts/Table/FunctionalTable.java[`FunctionalTable.java`] can give us more insight.
+[source,java]
+----
+public interface FunctionalTable<T> extends ComputableTable<T> {
+  List<BinaryOperator<T>> getFunctionalColumn(int index);
+  List<T> getComputedFunctionalColumn(int index);
+  T getComputedFunctionalColumnEntry(int column, int row);
+  List<BinaryOperator<T>> getFunctionalRow(int index);
+  List<T> getComputedFunctionalRow(int index);
+  T getComputedFunctionalRowEntry(int column, int row);
+}
+----
+
+The first key insight here is, that a functional table is also a computable one.
+
+The second key insight is, that this interface _allows_ for any table specifying the functional rows and columns at *Creation Time*.
+
+==== Interface `MapableTable<T,M>`
+
+This interface allows cells of type T to be mapped to type M, using the specified mapper.
+It also forces very general methods on the table, allowing to map cell type T to any type N.
+
+An excerpt from link:https://github.com/Chenjox/Texts/blob/main/src/main/java/Texts/Table/MappableTable.java[`MappableTable.java`] can give us more insight.
+[source,java]
+----
+public interface MappableTable<T,M> extends Table<T>{
+  Function<T,M> getMapper();
+  default M getMappedCell(int column, int row){
+    return MapCell( column, row, getMapper() );
+  };
+  default <N> N MapCell(int column, int row, Function<T,N> mapper){
+    return mapper.apply( getCell( column, row ) );
+  };
+}
+----
+
+One key insight is, that most functions of this interface have default implementations.
+Meaning most tables will implement this interface.

@@ -1,8 +1,10 @@
-[cols="^1,<3"]
+[cols="^1,<3, ^2"]
 |===
-h| *Package* 
+h| *Package*
 ^h| *Description*
+^h| *More info*
 
-| link:https://github.com/Chenjox/Texts/tree/main/src/test/java/Texts/Table[`Table`]  
+| link:https://github.com/Chenjox/Texts/tree/main/src/test/java/Texts/Table[`Table`]
 | A package to create and format tables.
+| link://github.com/Chenjox/Texts/tree/main/src/test/java/Texts/Table[`Usage of Tables`]
 |===
