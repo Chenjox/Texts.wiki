@@ -1,4 +1,0 @@
-Table of Contents
-------
-.Tables
-This package contains the Tables, utility classes mostly for doing computations and formatting.
