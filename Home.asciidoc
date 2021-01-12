@@ -1,7 +1,10 @@
 === Table of Contents
 
-[cols="1,1,1"]
+[cols="^1,<3"]
 |===
-|Package| Description|
-| test |test|
+h| *Package* 
+^h| *Description*
+
+| link:https://github.com/Chenjox/Texts/tree/main/src/test/java/Texts/Table[`Table`]  
+| A package to create and format tables.
 |===
