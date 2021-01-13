@@ -82,7 +82,7 @@ The first key insight here is, that a functional table is also a computable one.
 
 The second key insight is, that this interface _allows_ for any table specifying the functional rows and columns at *Creation Time*.
 
-==== Interface `MapableTable<T,M>`
+==== Interface `MappableTable<T,M>`
 
 This interface allows cells of type T to be mapped to type M, using the specified mapper.
 It also forces very general methods on the table, allowing to map cell type T to any type N.
